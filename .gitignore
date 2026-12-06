@@ -1,0 +1,30 @@
+# Dependencies
+node_modules/
+
+# Build outputs & legacy artifacts
+dist/
+target/
+*.local
+
+# Environment & secrets
+.env
+.env.*
+!.env.example
+
+# Logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+pnpm-debug.log*
+
+# Editor & OS files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Large user-uploaded videos (keep demo images)
+uploads/video/*.mp4
+uploads/video/*.mov
+uploads/video/*.webm
+uploads/video/*.m4v
