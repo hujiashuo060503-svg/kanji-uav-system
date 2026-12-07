@@ -21,22 +21,23 @@
   </div>
 </template>
 
-<script setup>
+<script setup lang="ts">
 import { onMounted, ref } from 'vue'
 import L from 'leaflet'
 import request from '@/api/request'
+import type { FlightSpot, MediaItem } from '@/types/api'
 
-const mapRef = ref(null)
-const spots = ref([])
-const mediaPoints = ref([])
-const showSpots = ref(true)
-const showMedia = ref(true)
+const mapRef = ref<HTMLDivElement | null>(null)
+const spots = ref<FlightSpot[]>([])
+const mediaPoints = ref<MediaItem[]>([])
+const showSpots = ref<boolean>(true)
+const showMedia = ref<boolean>(true)
 
-let map = null
-let spotLayer = null
-let mediaLayer = null
+let map: L.Map | null = null
+let spotLayer: L.LayerGroup | null = null
+let mediaLayer: L.LayerGroup | null = null
 
-function refreshLayers() {
+function refreshLayers(): void {
   if (!map) return
   if (spotLayer) {
     if (showSpots.value) spotLayer.addTo(map)
@@ -49,6 +50,7 @@ function refreshLayers() {
 }
 
 onMounted(async () => {
+  if (!mapRef.value) return
   map = L.map(mapRef.value).setView([31.2, 112.5], 5)
   L.tileLayer('https://webrd0{s}.is.autonavi.com/appmaptile?lang=zh_cn&size=1&scale=1&style=8&x={x}&y={y}&z={z}', {
     subdomains: ['1', '2', '3', '4'],
@@ -60,14 +62,14 @@ onMounted(async () => {
 
   try {
     const [spotRes, mediaRes] = await Promise.all([
-      request.get('/spots/public/list'),
-      request.get('/media/public/map-points')
+      request.get<FlightSpot[]>('/spots/public/list'),
+      request.get<MediaItem[]>('/media/public/map-points')
     ])
     spots.value = spotRes.data || []
     mediaPoints.value = mediaRes.data || []
 
     spots.value.forEach((spot) => {
-      if (spot.latitude && spot.longitude) {
+      if (spot.latitude && spot.longitude && spotLayer) {
         L.circleMarker([spot.latitude, spot.longitude], {
           radius: 10,
           color: '#0284c7',
@@ -83,7 +85,7 @@ onMounted(async () => {
     })
 
     mediaPoints.value.forEach((m) => {
-      if (m.latitude && m.longitude) {
+      if (m.latitude && m.longitude && mediaLayer) {
         const imgHtml = m.thumbUrl
           ? `<img src="${m.thumbUrl}" style="width:200px;height:115px;object-fit:cover;border-radius:8px;margin:6px 0;display:block" />`
           : ''

@@ -1,8 +1,9 @@
-import { createRouter, createWebHistory } from 'vue-router'
+import { createRouter, createWebHistory, type RouteRecordRaw } from 'vue-router'
 import { ElMessage } from 'element-plus'
 import Layout from '@/views/Layout.vue'
+import type { UserProfile } from '@/types/api'
 
-const routes = [
+const routes: RouteRecordRaw[] = [
   {
     path: '/',
     component: Layout,
@@ -16,7 +17,12 @@ const routes = [
       { path: 'albums/:id', name: 'AlbumDetail', component: () => import('@/views/AlbumDetailView.vue') },
       { path: 'upload', name: 'Upload', meta: { requiresAuth: true }, component: () => import('@/views/UploadView.vue') },
       { path: 'my', name: 'MySpace', meta: { requiresAuth: true }, component: () => import('@/views/MySpaceView.vue') },
-      { path: 'admin', name: 'AdminDashboard', meta: { requiresAuth: true, requiresAdmin: true }, component: () => import('@/views/admin/AdminDashboardView.vue') }
+      {
+        path: 'admin',
+        name: 'AdminDashboard',
+        meta: { requiresAuth: true, requiresAdmin: true },
+        component: () => import('@/views/admin/AdminDashboardView.vue')
+      }
     ]
   },
   {
@@ -33,13 +39,18 @@ const router = createRouter({
 
 router.beforeEach((to) => {
   const token = localStorage.getItem('kanji_token')
-  const user = JSON.parse(localStorage.getItem('kanji_user') || 'null')
+  let user: UserProfile | null = null
+  try {
+    user = JSON.parse(localStorage.getItem('kanji_user') || 'null') as UserProfile | null
+  } catch {
+    user = null
+  }
 
-  if (to.meta?.requiresAuth && !token) {
+  if (to.meta.requiresAuth && !token) {
     ElMessage.warning('请先登录后再访问该页面')
     return '/login'
   }
-  if (to.meta?.requiresAdmin && user?.role !== 'ADMIN') {
+  if (to.meta.requiresAdmin && user?.role !== 'ADMIN') {
     ElMessage.error('仅管理员可访问后台管理中心')
     return '/'
   }

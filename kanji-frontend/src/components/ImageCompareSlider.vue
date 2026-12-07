@@ -24,17 +24,22 @@
   </div>
 </template>
 
-<script setup>
+<script setup lang="ts">
 import { ref } from 'vue'
 
-defineProps({
-  beforeImage: { type: String, required: true },
-  afterImage: { type: String, required: true },
-  beforeLabel: { type: String, default: '原片 / 日景' },
-  afterLabel: { type: String, default: '成片 / 夜景' }
+interface CompareProps {
+  beforeImage: string
+  afterImage: string
+  beforeLabel?: string
+  afterLabel?: string
+}
+
+withDefaults(defineProps<CompareProps>(), {
+  beforeLabel: '原片 / 日景',
+  afterLabel: '成片 / 夜景'
 })
 
-const position = ref(50)
+const position = ref<number>(50)
 </script>
 
 <style scoped>

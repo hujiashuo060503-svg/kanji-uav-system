@@ -1,6 +1,6 @@
 # 「瞰迹」无人机航拍影像管理与共享系统 (Kanji UAV)
 
-面向无人机飞手的航拍影像管理、GIS 航迹可视化与优质机位共享全栈平台，采用 **Vue 3 + Node.js (Express) + MySQL** 前后端分离架构。
+面向无人机飞手的航拍影像管理、GIS 航迹可视化与优质机位共享全栈平台，采用 **Vue 3 + TypeScript + Node.js (Express) + MySQL** 前后端分离架构。
 
 ---
 
@@ -23,7 +23,7 @@
 
 | 分层 | 核心技术 |
 | --- | --- |
-| **前端** | Vue 3 (Composition API)、Vite 6、Vue Router 4、Pinia、Element Plus、Leaflet、ECharts、Axios |
+| **前端** | Vue 3 (Composition API)、TypeScript、Vite 6、Vue Router 4、Pinia、Element Plus、Leaflet、ECharts、Axios |
 | **后端** | Node.js (ESM)、Express 4、MySQL (`mysql2`)、JWT、bcryptjs、Multer、Sharp、Exifr |
 | **数据库** | MySQL 8.0（11 张核心业务表，含用户、影像、机位、专辑、互动、审核与举报等） |
 
